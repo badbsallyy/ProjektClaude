@@ -1,6 +1,5 @@
 "use client";
 
-import { FloatingNav } from "@/components/ui/floating-navbar";
 import { Home, Tag, BookOpen, Moon, Sun, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -47,8 +46,6 @@ export default function Navbar() {
 
   return (
     <>
-      <FloatingNav navItems={navItems} />
-
       <nav className="fixed top-0 left-0 right-0 z-[4999] bg-white/80 dark:bg-black/80 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">

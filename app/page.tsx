@@ -77,7 +77,7 @@ export default function Home() {
 
           <div className="text-center mt-12">
             <Link href="/blog">
-              <button className="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold hover:from-pink-600 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl">
+              <button className="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold hover:from-pink-600 hover:to-purple-700 transition-colors duration-200 shadow-lg hover:shadow-xl">
                 Alle Artikel lesen
               </button>
             </Link>

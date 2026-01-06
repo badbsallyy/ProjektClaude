@@ -4,27 +4,22 @@ import { Deal } from "@/types";
 import { formatPrice, getDiscountBadgeColor, getTimeLeftString } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Star, Clock, ExternalLink } from "lucide-react";
 import { BackgroundGradient } from "@/components/ui/background-gradient";
+import { memo } from "react";
 
 interface DealCardProps {
   deal: Deal;
   index?: number;
 }
 
-export default function DealCard({ deal, index = 0 }: DealCardProps) {
+function DealCard({ deal }: DealCardProps) {
   const discountBadgeColor = getDiscountBadgeColor(deal.discount);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="h-full"
-    >
+    <div className="h-full">
       <BackgroundGradient className="rounded-3xl h-full bg-white dark:bg-zinc-900 overflow-hidden">
-        <Link href={`/deals/${deal.slug}`} className="block h-full">
+        <Link href={`/deals/${deal.slug}`} className="block h-full group">
           <div className="relative h-64 w-full overflow-hidden">
             <Image
               src={deal.imageUrl}
@@ -96,6 +91,8 @@ export default function DealCard({ deal, index = 0 }: DealCardProps) {
           </div>
         </Link>
       </BackgroundGradient>
-    </motion.div>
+    </div>
   );
 }
+
+export default memo(DealCard);

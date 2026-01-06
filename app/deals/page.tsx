@@ -4,7 +4,6 @@ import { useState, useMemo } from "react";
 import { DEALS } from "@/lib/data/deals";
 import DealGrid from "@/components/deals/DealGrid";
 import { Category, SortOption } from "@/types";
-import { motion } from "framer-motion";
 import { Filter, SortDesc } from "lucide-react";
 
 const categories: { name: string; value: Category | "all" }[] = [
@@ -62,12 +61,7 @@ export default function DealsPage() {
     <div className="min-h-screen bg-white dark:bg-neutral-950">
       <div className="bg-gradient-to-b from-purple-100 to-white dark:from-purple-950/20 dark:to-neutral-950 py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
+          <div className="text-center">
             <h1 className="text-5xl md:text-6xl font-bold text-neutral-900 dark:text-white mb-6">
               Alle Deals
             </h1>
@@ -75,7 +69,7 @@ export default function DealsPage() {
               Durchstöbere {DEALS.length} handverlesene Angebote und finde die
               besten Schnäppchen in allen Kategorien
             </p>
-          </motion.div>
+          </div>
         </div>
       </div>
 
@@ -93,9 +87,9 @@ export default function DealsPage() {
                 <button
                   key={category.value}
                   onClick={() => setSelectedCategory(category.value)}
-                  className={`px-6 py-3 rounded-full font-medium transition-all ${
+                  className={`px-6 py-3 rounded-full font-medium transition-colors duration-200 ${
                     selectedCategory === category.value
-                      ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg scale-105"
+                      ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg"
                       : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
                   }`}
                 >
