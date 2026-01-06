@@ -4,23 +4,18 @@ import { BlogPost } from "@/types";
 import { formatDate } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Clock, Calendar, ArrowRight, User } from "lucide-react";
 import { BackgroundGradient } from "@/components/ui/background-gradient";
+import { memo } from "react";
 
 interface BlogCardProps {
   post: BlogPost;
   index?: number;
 }
 
-export default function BlogCard({ post, index = 0 }: BlogCardProps) {
+function BlogCard({ post }: BlogCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="h-full group"
-    >
+    <div className="h-full group">
       <BackgroundGradient className="rounded-3xl h-full bg-white dark:bg-zinc-900 overflow-hidden">
         <Link href={`/blog/${post.slug}`} className="block h-full">
           <div className="relative h-56 w-full overflow-hidden">
@@ -59,7 +54,7 @@ export default function BlogCard({ post, index = 0 }: BlogCardProps) {
               </div>
             </div>
 
-            <h3 className="text-xl font-bold text-neutral-900 dark:text-white line-clamp-2 leading-tight group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+            <h3 className="text-xl font-bold text-neutral-900 dark:text-white line-clamp-2 leading-tight group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors duration-200">
               {post.title}
             </h3>
 
@@ -72,7 +67,7 @@ export default function BlogCard({ post, index = 0 }: BlogCardProps) {
                 <Clock className="h-4 w-4" />
                 <span>{post.readTime} Min. Lesezeit</span>
               </div>
-              <div className="flex items-center space-x-2 text-purple-600 dark:text-purple-400 font-medium group-hover:space-x-3 transition-all">
+              <div className="flex items-center space-x-2 text-purple-600 dark:text-purple-400 font-medium group-hover:space-x-3 transition-all duration-200">
                 <span className="text-sm">Weiterlesen</span>
                 <ArrowRight className="h-4 w-4" />
               </div>
@@ -80,6 +75,8 @@ export default function BlogCard({ post, index = 0 }: BlogCardProps) {
           </div>
         </Link>
       </BackgroundGradient>
-    </motion.div>
+    </div>
   );
 }
+
+export default memo(BlogCard);

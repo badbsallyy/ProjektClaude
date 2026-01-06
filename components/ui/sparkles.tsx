@@ -12,14 +12,14 @@ interface SparklesProps {
 export const SparklesCore = ({
   children,
   className,
-  sparkleCount = 50,
+  sparkleCount = 8,
 }: SparklesProps) => {
   const id = useId();
   const sparkles = Array.from({ length: sparkleCount });
 
   return (
     <div className={`relative inline-block ${className || ""}`}>
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {sparkles.map((_, index) => (
           <motion.span
             key={`${id}-${index}`}
@@ -36,6 +36,7 @@ export const SparklesCore = ({
               duration: Math.random() * 2 + 1,
               repeat: Infinity,
               delay: Math.random() * 2,
+              ease: "easeInOut",
             }}
             className="absolute inline-block"
           >

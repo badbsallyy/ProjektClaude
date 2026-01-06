@@ -1,7 +1,6 @@
 import { BLOG_POSTS } from "@/lib/data/blog";
 import BlogGrid from "@/components/blog/BlogGrid";
 import { BackgroundBeams } from "@/components/ui/background-beams";
-import { motion } from "framer-motion";
 import { BookOpen, Lightbulb } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -95,7 +94,7 @@ export default function BlogPage() {
             ).map((tag) => (
               <span
                 key={tag}
-                className="px-6 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-full text-neutral-700 dark:text-neutral-300 hover:border-purple-500 dark:hover:border-purple-500 transition-colors cursor-pointer"
+                className="px-6 py-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-full text-neutral-700 dark:text-neutral-300 hover:border-purple-500 dark:hover:border-purple-500 transition-colors duration-200 cursor-pointer"
               >
                 {tag}
               </span>
